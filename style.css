@@ -1,0 +1,324 @@
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: #f0f8ff;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+header {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+header h1 {
+    color: #ff69b4; /* Sprunki-esque color */
+    text-shadow: 2px 2px #ffc0cb;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    max-width: 1200px;
+}
+
+.oc-maker-container {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    flex-wrap: wrap; /* Allow wrapping on smaller screens */
+}
+
+.character-preview-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 400px; 
+    border: 2px dashed #ffc0cb;
+    padding: 10px;
+    border-radius: 8px;
+    background-color: #fafafa;
+    min-width: 250px; /* Ensure preview area doesn't get too small */
+}
+
+#character-preview {
+    width: 200px; 
+    height: 300px; 
+    position: relative; 
+    border: 1px solid #ddd;
+    background-color: #eee; 
+    overflow: hidden; 
+}
+
+#sprunki-base {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end; 
+}
+
+.sprunki-part {
+    position: absolute;
+    transition: all 0.3s ease; 
+}
+
+#sprunki-body {
+    width: 100px;
+    height: 150px;
+    background-color: #FFDDC1; 
+    border-radius: 50px 50px 10px 10px; 
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1;
+}
+
+#sprunki-head {
+    width: 80px;
+    height: 80px;
+    background-color: #FFDDC1; 
+    border-radius: 50%;
+    bottom: 130px; 
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#sprunki-hair {
+    width: 90px;
+    height: 50px;
+    background-color: #A52A2A; 
+    border-radius: 40px 40px 0 0;
+    top: -20px; 
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+}
+
+#sprunki-face {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    z-index: 4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.sprunki-eye {
+    width: 15px;
+    height: 15px;
+    background-color: blue; /* Default eye color */
+    border-radius: 50%;
+    position: absolute;
+    top: 25px; 
+    z-index: 5;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+#left-eye {
+    left: 20px; 
+}
+
+#right-eye {
+    right: 20px; 
+}
+
+.glowing {
+    /* box-shadow will be set by JS for color dynamic glow */
+}
+
+
+#sprunki-mouth {
+    width: 30px;
+    height: 5px; 
+    background-color: #000;
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 0 0 10px 10px; 
+    z-index: 5;
+}
+
+#sprunki-clothing {
+    width: 100px;
+    height: 100px; 
+    background-color: #4CAF50; 
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2; 
+    border-radius: 40px 40px 0 0;
+}
+
+#sprunki-accessory {
+    width: 50px;
+    height: 20px;
+    position: absolute;
+    top: 50px; 
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 6; /* Default high z-index, JS might adjust */
+    display: none; 
+}
+
+.special-feature {
+    display: none; 
+}
+
+#sprunki-wings {
+    width: 0; /* Container, wings are pseudo-elements */
+    height: 0;
+    position: absolute;
+    left: 50%; /* Center reference for pseudo-elements */
+    top: 140px; /* Vertical position of wings relative to base */
+    z-index: 0; /* Behind body */
+}
+
+#sprunki-wings::before, #sprunki-wings::after { 
+    content: '';
+    position: absolute;
+    width: 60px;
+    height: 80px;
+    background-color: #fff0f5;
+    border: 1px solid #ffc0cb;
+    border-radius: 30px 0 30px 0;
+    top: 0; /* Relative to #sprunki-wings */
+}
+#sprunki-wings::before { /* Left wing */
+    left: -70px; /* Position left of center */
+    transform: scaleX(-1) translateY(-50%); 
+}
+#sprunki-wings::after { /* Right wing */
+    left: 10px;  /* Position right of center */
+    transform: translateY(-50%);
+}
+
+
+#sprunki-tattoos {
+    width: 10px;
+    height: 10px;
+    background-color: black;
+    border-radius: 50%;
+    position: absolute;
+    /* Position will be set by JS */
+    z-index: 1; /* On skin, might be covered by clothes */
+}
+
+
+.customization-controls {
+    flex: 1;
+    padding: 20px;
+    background-color: #e6f7ff;
+    border-radius: 8px;
+    max-width: 400px; 
+    min-width: 300px; /* Ensure controls have enough space */
+}
+
+.customization-controls h2 {
+    margin-top: 0;
+    color: #007bff;
+}
+
+.control-group {
+    margin-bottom: 15px;
+}
+
+.control-group label {
+    display: inline-block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+.control-group input[type="checkbox"] + label {
+    font-weight: normal;
+}
+
+.control-group select,
+.control-group input[type="color"],
+.control-group input[type="text"] {
+    width: calc(100% - 12px); /* Adjusted for padding */
+    padding: 8px 5px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+}
+.control-group input[type="color"] {
+    height: 40px; /* Taller color picker */
+    padding: 2px; /* Less padding for color type */
+}
+.control-group input[type="checkbox"] {
+    margin-right: 5px;
+    vertical-align: middle;
+}
+.control-group label {
+    vertical-align: middle;
+}
+
+
+.bio-section {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    width: calc(100% - 40px); /* Full width minus padding */
+}
+
+.bio-section h2 {
+    margin-top: 0;
+    color: #ff69b4;
+}
+
+#character-bio {
+    width: calc(100% - 22px); 
+    height: 100px;
+    padding: 10px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    resize: vertical;
+    box-sizing: border-box;
+}
+
+#celebrate-button {
+    margin-top: 20px;
+    padding: 10px 20px;
+    background-color: #ff69b4;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.3s;
+}
+
+#celebrate-button:hover {
+    background-color: #ff1493;
+}
+
+@media (max-width: 768px) {
+    .oc-maker-container {
+        flex-direction: column;
+    }
+    .customization-controls {
+        max-width: 100%;
+    }
+}
+

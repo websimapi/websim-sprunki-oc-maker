@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sprunki OC Maker</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="importmap">
+    {
+        "imports": {
+            "canvas-confetti": "https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"
+        }
+    }
+    </script>
+</head>
+<body>
+    <header>
+        <h1>Create Your Sprunki!</h1>
+    </header>
+    <main>
+        <div class="oc-maker-container">
+            <div class="character-preview-area">
+                <div id="character-preview">
+                    <div id="sprunki-base">
+                        <div id="sprunki-body" class="sprunki-part"></div>
+                        <div id="sprunki-head" class="sprunki-part">
+                            <div id="sprunki-hair" class="sprunki-part"></div>
+                            <div id="sprunki-face" class="sprunki-part">
+                                <div id="left-eye" class="sprunki-eye"></div>
+                                <div id="right-eye" class="sprunki-eye"></div>
+                                <div id="sprunki-mouth" class="sprunki-part"></div>
+                            </div>
+                        </div>
+                        <div id="sprunki-clothing" class="sprunki-part"></div>
+                        <div id="sprunki-accessory" class="sprunki-part"></div>
+                        <div id="sprunki-wings" class="sprunki-part special-feature"></div>
+                        <div id="sprunki-tattoos" class="sprunki-part special-feature"></div>
+                    </div>
+                </div>
+                <button id="celebrate-button">I love my Sprunki!</button>
+            </div>
+
+            <div class="customization-controls">
+                <h2>Customize Your Sprunki</h2>
+
+                <div class="control-group">
+                    <label for="body-shape">Body Shape:</label>
+                    <select id="body-shape">
+                        <option value="average">Average</option>
+                        <option value="round">Round</option>
+                        <option value="tall">Tall</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="skin-color">Skin Color:</label>
+                    <input type="color" id="skin-color" value="#FFDDC1">
+                </div>
+
+                <div class="control-group">
+                    <label for="hairstyle">Hairstyle:</label>
+                    <select id="hairstyle">
+                        <option value="short">Short</option>
+                        <option value="long">Long</option>
+                        <option value="spiky">Spiky</option>
+                        <option value="none">None</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="hair-color">Hair Color:</label>
+                    <input type="color" id="hair-color" value="#A52A2A">
+                </div>
+                 <div class="control-group">
+                    <label for="eye-color">Eye Color:</label>
+                    <input type="color" id="eye-color" value="#0000FF">
+                </div>
+
+                <div class="control-group">
+                    <label for="facial-expression">Facial Expression:</label>
+                    <select id="facial-expression">
+                        <option value="smile">Smile</option>
+                        <option value="neutral">Neutral</option>
+                        <option value="surprised">Surprised</option>
+                        <option value="angry">Angry</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="clothing">Clothing:</label>
+                    <select id="clothing">
+                        <option value="shirt">Shirt</option>
+                        <option value="dress">Dress</option>
+                        <option value="none">None</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="clothing-color">Clothing Color:</label>
+                    <input type="color" id="clothing-color" value="#4CAF50">
+                </div>
+
+                <div class="control-group">
+                    <label for="accessories">Accessory:</label>
+                    <select id="accessories">
+                        <option value="none">None</option>
+                        <option value="hat">Hat</option>
+                        <option value="glasses">Glasses</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label for="accessory-color">Accessory Color:</label>
+                    <input type="color" id="accessory-color" value="#FFEB3B">
+                </div>
+
+
+                <h3>Special Features</h3>
+                <div class="control-group">
+                    <input type="checkbox" id="glowing-eyes">
+                    <label for="glowing-eyes">Glowing Eyes</label>
+                </div>
+                <div class="control-group">
+                    <input type="checkbox" id="wings">
+                    <label for="wings">Wings</label>
+                </div>
+                <div class="control-group">
+                    <input type="checkbox" id="tattoos">
+                    <label for="tattoos">Tattoos</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="bio-section">
+            <h2>Mini Bio</h2>
+            <textarea id="character-bio" placeholder="Write about your character’s backstory, abilities, and role..."></textarea>
+        </div>
+    </main>
+    <script type="module" src="script.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
+
