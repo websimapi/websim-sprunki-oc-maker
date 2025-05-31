@@ -1,18 +1,6 @@
 import confetti from 'canvas-confetti';
 
 document.addEventListener('DOMContentLoaded', () => {
-    // Character Parts
-    const body = document.getElementById('sprunki-body');
-    const head = document.getElementById('sprunki-head');
-    const hair = document.getElementById('sprunki-hair');
-    const leftEye = document.getElementById('left-eye');
-    const rightEye = document.getElementById('right-eye');
-    const mouth = document.getElementById('sprunki-mouth');
-    const clothing = document.getElementById('sprunki-clothing');
-    const accessoryElement = document.getElementById('sprunki-accessory'); // Renamed to avoid conflict
-    const wings = document.getElementById('sprunki-wings');
-    const tattoos = document.getElementById('sprunki-tattoos');
-
     // Controls
     const bodyShapeSelect = document.getElementById('body-shape');
     const skinColorInput = document.getElementById('skin-color');
@@ -27,189 +15,154 @@ document.addEventListener('DOMContentLoaded', () => {
     const glowingEyesCheckbox = document.getElementById('glowing-eyes');
     const wingsCheckbox = document.getElementById('wings');
     const tattoosCheckbox = document.getElementById('tattoos');
-
     const celebrateButton = document.getElementById('celebrate-button');
+    const globalLoader = document.getElementById('sprunki-global-loader');
 
-    function updateCharacterPreview() {
-        // Skin Color
-        const skinColor = skinColorInput.value;
-        body.style.backgroundColor = skinColor;
-        head.style.backgroundColor = skinColor;
+    const SPRUNKI_STYLE_PROMPT = "Stylized Sprunki character art asset, medium-small compact build, slim limbs, chibi proportions, smooth digital art, clean outlines, vibrant colors, expressive. Image MUST have a transparent background, showing only the described part.";
 
-        // Body Shape
-        const selectedBodyShape = bodyShapeSelect.value;
-        const headElement = head; // Use a different name if 'head' is a global var in some env
-        switch (selectedBodyShape) {
-            case 'average':
-                body.style.width = '100px';
-                body.style.height = '150px';
-                body.style.borderRadius = '50px 50px 10px 10px';
-                headElement.style.bottom = '130px';
-                break;
-            case 'round':
-                body.style.width = '120px';
-                body.style.height = '120px';
-                body.style.borderRadius = '60px'; // More round
-                headElement.style.bottom = '100px';
-                break;
-            case 'tall':
-                body.style.width = '90px';
-                body.style.height = '180px';
-                body.style.borderRadius = '40px 40px 10px 10px';
-                headElement.style.bottom = '160px';
-                break;
+    let activeGenerations = 0;
+
+    function showGlobalLoader() {
+        activeGenerations++;
+        if (globalLoader) globalLoader.style.display = 'flex';
+    }
+
+    function hideGlobalLoader() {
+        activeGenerations--;
+        if (activeGenerations <= 0) {
+            if (globalLoader) globalLoader.style.display = 'none';
+            activeGenerations = 0; 
+        }
+    }
+
+    async function generateAndSetImage(elementId, prompt, options = {}) {
+        const imgElement = document.getElementById(elementId);
+        if (!imgElement) {
+            console.error(`Element ${elementId} not found.`);
+            return;
         }
 
+        showGlobalLoader();
+        // Make element semi-transparent to indicate it's loading, but ensure it's visible if it wasn't
+        imgElement.style.display = 'block'; 
+        imgElement.style.opacity = '0.5';
+
+
+        try {
+            console.log(`Generating image for ${elementId} with prompt: "${prompt}"`);
+            const generationParams = {
+                prompt: prompt,
+                transparent: true,
+                aspect_ratio: options.aspect_ratio || "1:1",
+                ...(options.width && options.height && { width: options.width, height: options.height })
+            };
+            const result = await websim.imageGen(generationParams);
+
+            if (result && result.url) {
+                imgElement.src = result.url;
+                imgElement.alt = prompt.substring(0,50) + "..."; // Set alt text from prompt
+            } else {
+                console.error(`Image generation failed for ${elementId}: No URL in result`, result);
+                imgElement.src = ""; 
+                imgElement.alt = `Error generating ${elementId.replace('-img', '')}`;
+            }
+        } catch (error) {
+            console.error(`Error generating image for ${elementId}:`, error);
+            imgElement.src = "";
+            imgElement.alt = `Error generating ${elementId.replace('-img', '')}`;
+        } finally {
+            imgElement.style.opacity = '1';
+            hideGlobalLoader();
+        }
+    }
+
+    function updateSprunkiVisuals() {
+        const skinColor = skinColorInput.value;
+        const selectedBodyShape = bodyShapeSelect.value;
+        let bodyShapeDesc = "average build";
+        if (selectedBodyShape === 'round') bodyShapeDesc = "round and chubby build";
+        if (selectedBodyShape === 'tall') bodyShapeDesc = "tall and slim build";
+
+        // Body
+        const bodyPrompt = `${SPRUNKI_STYLE_PROMPT} Sprunki body, ${bodyShapeDesc}, skin color ${skinColor}. Front view.`;
+        generateAndSetImage('sprunki-body-img', bodyPrompt);
+
+        // Head
+        const headPrompt = `${SPRUNKI_STYLE_PROMPT} Sprunki head shape, skin color ${skinColor}. No facial features, just the basic head. Front view.`;
+        generateAndSetImage('sprunki-head-img', headPrompt);
+
         // Hair
-        const selectedHairstyle = hairstyleSelect.value;
-        const hairColor = hairColorInput.value;
-        hair.style.backgroundColor = hairColor;
-        hair.style.clipPath = 'none'; // Reset clip-path
-        switch (selectedHairstyle) {
-            case 'short':
-                hair.style.display = 'block';
-                hair.style.width = '90px';
-                hair.style.height = '50px';
-                hair.style.borderRadius = '40px 40px 0 0';
-                hair.style.top = '-20px';
-                break;
-            case 'long':
-                hair.style.display = 'block';
-                hair.style.width = '100px';
-                hair.style.height = '100px';
-                hair.style.borderRadius = '50px 50px 10px 10px';
-                hair.style.top = '-20px';
-                break;
-            case 'spiky':
-                hair.style.display = 'block';
-                hair.style.width = '100px';
-                hair.style.height = '60px';
-                hair.style.borderRadius = '0px'; 
-                hair.style.clipPath = 'polygon(0% 100%, 10% 40%, 20% 100%, 30% 40%, 40% 100%, 50% 0%, 60% 100%, 70% 40%, 80% 100%, 90% 40%, 100% 100%)';
-                hair.style.top = '-10px';
-                break;
-            case 'none':
-                hair.style.display = 'none';
-                break;
+        const hairStyle = hairstyleSelect.value;
+        const hairImg = document.getElementById('sprunki-hair-img');
+        if (hairStyle !== 'none') {
+            const hairColor = hairColorInput.value;
+            const hairPrompt = `${SPRUNKI_STYLE_PROMPT} Sprunki ${hairStyle} hairstyle, color ${hairColor}. Designed to fit a chibi head. Front view.`;
+            generateAndSetImage('sprunki-hair-img', hairPrompt);
+        } else {
+            hairImg.style.display = 'none';
+            hairImg.src = "";
         }
         
         // Eyes
         const eyeColor = eyeColorInput.value;
-        leftEye.style.backgroundColor = eyeColor;
-        rightEye.style.backgroundColor = eyeColor;
-
+        const expression = facialExpressionSelect.value;
+        let eyePrompt = `${SPRUNKI_STYLE_PROMPT} Pair of Sprunki cartoon eyes, ${expression} expression, iris color ${eyeColor}. Front view.`;
         if (glowingEyesCheckbox.checked) {
-            leftEye.classList.add('glowing');
-            rightEye.classList.add('glowing');
-            const glowColor = eyeColor === '#000000' ? '#FFFF00' : eyeColor; // Yellow glow for black eyes
-            leftEye.style.boxShadow = `0 0 15px 5px ${glowColor}, 0 0 5px 2px ${glowColor} inset`;
-            rightEye.style.boxShadow = `0 0 15px 5px ${glowColor}, 0 0 5px 2px ${glowColor} inset`;
-        } else {
-            leftEye.classList.remove('glowing');
-            rightEye.classList.remove('glowing');
-            leftEye.style.boxShadow = 'none';
-            rightEye.style.boxShadow = 'none';
+            eyePrompt += " Eyes should have a visible glowing effect.";
         }
+        generateAndSetImage('sprunki-eyes-img', eyePrompt);
 
-        // Facial Expression (Mouth)
-        const selectedExpression = facialExpressionSelect.value;
-        mouth.style.transform = 'translateX(-50%)'; 
-        switch (selectedExpression) {
-            case 'smile':
-                mouth.style.width = '30px';
-                mouth.style.height = '15px';
-                mouth.style.borderRadius = '0 0 15px 15px';
-                mouth.style.backgroundColor = '#000';
-                break;
-            case 'neutral':
-                mouth.style.width = '30px';
-                mouth.style.height = '5px';
-                mouth.style.borderRadius = '2px';
-                mouth.style.backgroundColor = '#000';
-                break;
-            case 'surprised':
-                mouth.style.width = '20px';
-                mouth.style.height = '20px';
-                mouth.style.borderRadius = '50%';
-                mouth.style.backgroundColor = '#000';
-                break;
-            case 'angry':
-                mouth.style.width = '30px';
-                mouth.style.height = '10px'; // Height of the frown arc
-                mouth.style.borderRadius = '15px 15px 0 0'; // Frown
-                mouth.style.backgroundColor = '#000'; // Color of the mouth
-                mouth.style.borderBottom = 'none'; // Ensure no conflicting borders
-                break;
-        }
+        // Mouth
+        const mouthPrompt = `${SPRUNKI_STYLE_PROMPT} Sprunki cartoon mouth, ${expression} expression. Front view.`;
+        generateAndSetImage('sprunki-mouth-img', mouthPrompt);
 
         // Clothing
-        const selectedClothing = clothingSelect.value;
-        const clothingColor = clothingColorInput.value;
-        clothing.style.backgroundColor = clothingColor;
-        switch (selectedClothing) {
-            case 'shirt':
-                clothing.style.display = 'block';
-                clothing.style.width = '100px';
-                clothing.style.height = '100px'; 
-                clothing.style.borderRadius = '40px 40px 0 0';
-                clothing.style.bottom = '0';
-                break;
-            case 'dress':
-                clothing.style.display = 'block';
-                clothing.style.width = '110px';
-                clothing.style.height = '130px'; 
-                clothing.style.borderRadius = '50px 50px 10px 10px';
-                clothing.style.bottom = '0';
-                break;
-            case 'none':
-                clothing.style.display = 'none';
-                break;
+        const clothingType = clothingSelect.value;
+        const clothingImg = document.getElementById('sprunki-clothing-img');
+        if (clothingType !== 'none') {
+            const clothingColorVal = clothingColorInput.value;
+            const clothingPrompt = `${SPRUNKI_STYLE_PROMPT} Sprunki ${clothingType} clothing item, color ${clothingColorVal}. Designed for a chibi body. Front view.`;
+            generateAndSetImage('sprunki-clothing-img', clothingPrompt);
+        } else {
+            clothingImg.style.display = 'none';
+            clothingImg.src = "";
         }
 
         // Accessories
-        const selectedAccessory = accessoriesSelect.value;
-        const currentAccessoryColor = accessoryColorInput.value;
-        accessoryElement.style.backgroundColor = currentAccessoryColor; 
-        accessoryElement.style.display = 'block'; 
-        accessoryElement.style.transform = 'translateX(-50%)';
-        accessoryElement.style.border = 'none'; // Reset border
-
-        switch (selectedAccessory) {
-            case 'none':
-                accessoryElement.style.display = 'none';
-                break;
-            case 'hat':
-                accessoryElement.style.width = '70px';
-                accessoryElement.style.height = '30px';
-                accessoryElement.style.borderRadius = '20px 20px 5px 5px';
-                accessoryElement.style.top = '-40px'; 
-                accessoryElement.style.left = '50%';
-                accessoryElement.style.zIndex = '4'; 
-                break;
-            case 'glasses':
-                accessoryElement.style.width = '70px'; 
-                accessoryElement.style.height = '20px'; 
-                accessoryElement.style.borderRadius = '10px'; 
-                accessoryElement.style.border = `3px solid ${currentAccessoryColor}`;
-                accessoryElement.style.backgroundColor = 'transparent'; 
-                accessoryElement.style.top = '22px'; // Position on face over eyes
-                accessoryElement.style.left = '50%';
-                accessoryElement.style.zIndex = '6'; 
-                break;
+        const accessoryType = accessoriesSelect.value;
+        const accessoryImg = document.getElementById('sprunki-accessory-img');
+        if (accessoryType !== 'none') {
+            const accessoryColorVal = accessoryColorInput.value;
+            let accessoryPrompt = `${SPRUNKI_STYLE_PROMPT} Sprunki ${accessoryType} accessory, color ${accessoryColorVal}. Front view.`;
+            if (accessoryType === 'glasses') {
+                 accessoryPrompt += ` Designed to fit over eyes on a chibi face.`;
+            } else if (accessoryType === 'hat') {
+                accessoryPrompt += ` Designed to sit on top of a chibi head.`;
+            }
+            generateAndSetImage('sprunki-accessory-img', accessoryPrompt, { aspect_ratio: accessoryType === 'glasses' ? '16:9' : '1:1' });
+        } else {
+            accessoryImg.style.display = 'none';
+            accessoryImg.src = "";
         }
 
+        // Wings
+        const wingsImg = document.getElementById('sprunki-wings-img');
+        if (wingsCheckbox.checked) {
+            const wingsPrompt = `${SPRUNKI_STYLE_PROMPT} Pair of symmetrical, stylish Sprunki character wings. Can be feathered, draconic, or insectoid. Spread open. Back view or side view suitable for attaching to back.`;
+            generateAndSetImage('sprunki-wings-img', wingsPrompt, { aspect_ratio: '16:9' });
+        } else {
+            wingsImg.style.display = 'none';
+            wingsImg.src = "";
+        }
 
-        // Special Features
-        wings.style.display = wingsCheckbox.checked ? 'block' : 'none';
-        tattoos.style.display = tattoosCheckbox.checked ? 'block' : 'none';
+        // Tattoos
+        const tattoosImg = document.getElementById('sprunki-tattoos-img');
         if (tattoosCheckbox.checked) {
-            tattoos.style.width = '10px';
-            tattoos.style.height = '10px';
-            tattoos.style.backgroundColor = 'black';
-            tattoos.style.borderRadius = '50%';
-            tattoos.style.top = '100px'; 
-            tattoos.style.left = 'calc(50% + 30px)'; // Right arm-ish
-            tattoos.style.zIndex = '1'; // On skin, potentially under clothes
+            const tattooPrompt = `${SPRUNKI_STYLE_PROMPT} Small, simple tattoo design (e.g., star, swirl, simple symbol). Suitable for placing on a character's arm or shoulder.`;
+            generateAndSetImage('sprunki-tattoos-img', tattooPrompt, { aspect_ratio: '1:1' });
+        } else {
+            tattoosImg.style.display = 'none';
+            tattoosImg.src = "";
         }
     }
 
@@ -221,8 +174,8 @@ document.addEventListener('DOMContentLoaded', () => {
     ];
 
     controls.forEach(control => {
-        control.addEventListener('input', updateCharacterPreview); // Covers color pickers and text inputs if any
-        control.addEventListener('change', updateCharacterPreview); // Covers select and checkboxes
+        control.addEventListener('input', updateSprunkiVisuals); 
+        control.addEventListener('change', updateSprunkiVisuals);
     });
 
     celebrateButton.addEventListener('click', () => {
@@ -238,6 +191,5 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // Initial character render
-    updateCharacterPreview();
+    updateSprunkiVisuals();
 });
-

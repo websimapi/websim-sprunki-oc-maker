@@ -61,169 +61,130 @@ main {
     overflow: hidden; 
 }
 
-#sprunki-base {
-    width: 100%;
-    height: 100%;
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-end; 
-}
-
-.sprunki-part {
+.sprunki-img {
     position: absolute;
-    transition: all 0.3s ease; 
+    object-fit: contain;
+    transition: opacity 0.3s ease;
+    /* Default sizes, can be overridden by more specific IDs if needed */
+    width: 100%; 
+    height: 100%;
+    left: 0;
+    top: 0;
 }
 
-#sprunki-body {
+#sprunki-body-img {
     width: 100px;
     height: 150px;
-    background-color: #FFDDC1; 
-    border-radius: 50px 50px 10px 10px; 
     bottom: 0;
     left: 50%;
+    top: auto; /* Override default top:0 */
     transform: translateX(-50%);
     z-index: 1;
 }
 
-#sprunki-head {
+#sprunki-head-img {
     width: 80px;
     height: 80px;
-    background-color: #FFDDC1; 
-    border-radius: 50%;
     bottom: 130px; 
     left: 50%;
+    top: auto;
     transform: translateX(-50%);
     z-index: 2;
-    display: flex;
-    justify-content: center;
-    align-items: center;
 }
 
-#sprunki-hair {
-    width: 90px;
-    height: 50px;
-    background-color: #A52A2A; 
-    border-radius: 40px 40px 0 0;
-    top: -20px; 
+#sprunki-hair-img {
+    width: 100px; /* Wider for hair */
+    height: 70px;
+    top: 65px; /* Approx position relative to container top */
     left: 50%;
     transform: translateX(-50%);
-    z-index: 3;
+    z-index: 4; /* Above head */
 }
 
-#sprunki-face {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    z-index: 4;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.sprunki-eye {
-    width: 15px;
-    height: 15px;
-    background-color: blue; /* Default eye color */
-    border-radius: 50%;
-    position: absolute;
-    top: 25px; 
-    z-index: 5;
-    transition: background-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-#left-eye {
-    left: 20px; 
-}
-
-#right-eye {
-    right: 20px; 
-}
-
-.glowing {
-    /* box-shadow will be set by JS for color dynamic glow */
-}
-
-
-#sprunki-mouth {
-    width: 30px;
-    height: 5px; 
-    background-color: #000;
-    position: absolute;
-    bottom: 20px;
+#sprunki-eyes-img {
+    width: 60px; 
+    height: 25px;
+    top: 95px; /* On the face area of the head */
     left: 50%;
     transform: translateX(-50%);
-    border-radius: 0 0 10px 10px; 
     z-index: 5;
 }
 
-#sprunki-clothing {
-    width: 100px;
-    height: 100px; 
-    background-color: #4CAF50; 
-    position: absolute;
+#sprunki-mouth-img {
+    width: 40px;
+    height: 20px;
+    top: 120px; /* Below eyes on the face area */
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+}
+
+#sprunki-clothing-img {
+    width: 105px; /* Slightly wider than body */
+    height: 110px; /* Covers part of the body */
     bottom: 0;
     left: 50%;
+    top: auto;
     transform: translateX(-50%);
-    z-index: 2; 
-    border-radius: 40px 40px 0 0;
+    z-index: 3; /* Over body, under head elements like long hair if it flows down */
 }
 
-#sprunki-accessory {
-    width: 50px;
-    height: 20px;
-    position: absolute;
-    top: 50px; 
+#sprunki-accessory-img { /* For hats or glasses */
+    width: 70px;
+    height: 40px;
+    top: 60px; /* Position for hat, might need adjustment for glasses */
     left: 50%;
     transform: translateX(-50%);
-    z-index: 6; /* Default high z-index, JS might adjust */
-    display: none; 
+    z-index: 6; /* High z-index */
 }
 
-.special-feature {
-    display: none; 
+#sprunki-wings-img {
+    width: 180px; /* Wings can be wide */
+    height: 100px;
+    top: 100px; /* Mid-back */
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 0; /* Behind everything */
 }
 
-#sprunki-wings {
-    width: 0; /* Container, wings are pseudo-elements */
-    height: 0;
+#sprunki-tattoos-img {
+    width: 30px; /* Small tattoo */
+    height: 30px;
+    top: 180px; /* Example: on an arm area of the body */
+    left: calc(50% + 20px); /* Example: offset to one side */
+    transform: translateX(-50%);
+    z-index: 2; /* On skin, potentially under clothes, but above body base */
+}
+
+.global-loader {
     position: absolute;
-    left: 50%; /* Center reference for pseudo-elements */
-    top: 140px; /* Vertical position of wings relative to base */
-    z-index: 0; /* Behind body */
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: rgba(255, 255, 255, 0.9);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000; /* Highest */
+    font-size: 1.1em;
+    color: #ff69b4;
+    text-align: center;
+    padding: 10px;
 }
 
-#sprunki-wings::before, #sprunki-wings::after { 
-    content: '';
-    position: absolute;
-    width: 60px;
-    height: 80px;
-    background-color: #fff0f5;
-    border: 1px solid #ffc0cb;
-    border-radius: 30px 0 30px 0;
-    top: 0; /* Relative to #sprunki-wings */
-}
-#sprunki-wings::before { /* Left wing */
-    left: -70px; /* Position left of center */
-    transform: scaleX(-1) translateY(-50%); 
-}
-#sprunki-wings::after { /* Right wing */
-    left: 10px;  /* Position right of center */
-    transform: translateY(-50%);
-}
-
-
-#sprunki-tattoos {
-    width: 10px;
-    height: 10px;
-    background-color: black;
+.spinner {
+    border: 4px solid rgba(0, 0, 0, 0.1);
+    width: 36px;
+    height: 36px;
     border-radius: 50%;
-    position: absolute;
-    /* Position will be set by JS */
-    z-index: 1; /* On skin, might be covered by clothes */
+    border-left-color: #ff69b4;
+    animation: spin 1s ease infinite;
+    margin-bottom: 10px;
 }
 
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
 
 .customization-controls {
     flex: 1;
@@ -248,6 +209,7 @@ main {
     margin-bottom: 5px;
     font-weight: bold;
 }
+
 .control-group input[type="checkbox"] + label {
     font-weight: normal;
 }
@@ -261,18 +223,20 @@ main {
     border: 1px solid #ccc;
     box-sizing: border-box;
 }
+
 .control-group input[type="color"] {
     height: 40px; /* Taller color picker */
     padding: 2px; /* Less padding for color type */
 }
+
 .control-group input[type="checkbox"] {
     margin-right: 5px;
     vertical-align: middle;
 }
+
 .control-group label {
     vertical-align: middle;
 }
-
 
 .bio-section {
     background-color: #fff;
@@ -320,5 +284,10 @@ main {
     .customization-controls {
         max-width: 100%;
     }
+    #character-preview { /* Adjust preview size for smaller screens */
+        width: 180px;
+        height: 270px;
+    }
+    #sprunki-body-img { width: 90px; height: 135px; }
+    #sprunki-head-img { width: 70px; height: 70px; bottom: 115px; }
 }
-
